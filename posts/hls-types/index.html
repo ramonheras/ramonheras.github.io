@@ -14,18 +14,22 @@
 
 
 
-<link rel="stylesheet" href="https://ramonheras.com/assets/style.css">
-
-  <link rel="stylesheet" href="https://ramonheras.com/assets/blue.css">
 
 
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://ramonheras.com/styles.css">
 
 
 
 
-<link rel="apple-touch-icon" href="https://ramonheras.com/img/apple-touch-icon-192x192.png">
 
-  <link rel="shortcut icon" href="https://ramonheras.com/img/favicon/blue.png">
+
+
+  <link rel="shortcut icon" href="https://ramonheras.com/images/favicon/favicon.ico">
 
 
 
@@ -41,11 +45,11 @@
 <meta property="og:site_name" content="Ramon Heras" />
 
   
-    <meta property="og:image" content="https://ramonheras.com/img/favicon/blue.png">
+    <meta property="og:image" content="https://ramonheras.com/images/favicon/favicon.ico">
   
 
-<meta property="og:image:width" content="2048">
-<meta property="og:image:height" content="1024">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
 
   <meta property="article:section" content="Xilinx High-Level Synthesis" />
 
@@ -62,29 +66,6 @@
 
 
 
-<script>
-    MathJax = {
-        tex: {
-            inlineMath: [['$', '$'], ['\\(', '\\)']],
-            displayMath: [['$$', '$$'], ['\\[', '\\]']],
-            processEscapes: true,
-            processEnvironments: true
-        },
-        options: {
-            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
-        }
-    };
-
-    window.addEventListener('load', (event) => {
-        document.querySelectorAll("mjx-container").forEach(function (x) {
-            x.parentElement.classList += 'has-jax'
-        })
-    });
-
-</script>
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-<script type="text/javascript" id="MathJax-script" async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 </head>
 <body class="blue">
@@ -103,12 +84,26 @@
 
     </div>
     
-      <div class="menu-trigger">menu</div>
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
     
   </div>
   
-    <nav class="menu">
-  <ul class="menu__inner menu__inner--desktop">
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
     
       
         
@@ -116,17 +111,6 @@
         
       
       
-    
-
-    
-  </ul>
-
-  <ul class="menu__inner menu__inner--mobile">
-    
-      
-        <li><a href="/about">About</a></li>
-      
-    
     
   </ul>
 </nav>
@@ -137,36 +121,61 @@
 
   <div class="content">
     
-<div class="post">
+<article class="post">
   <h1 class="post-title">
-    <a href="https://ramonheras.com/posts/hls-types/">Why use HLS data types</a></h1>
+    <a href="https://ramonheras.com/posts/hls-types/">Why use HLS data types</a>
+  </h1>
   <div class="post-meta">
     
-      <span class="post-date">
-        2021-04-01 
-      </span>
+      <time class="post-date">
+        2021-04-01 ::
+        
+      </time>
     
     
-    <span class="post-author">:: Ramon Heras</span>
+      <span class="post-author">Ramon Heras</span>
+    
+    
+      <span class="post-reading-time">:: 8 min read (1563 words)</span>
     
   </div>
 
   
-  <span class="post-tags">
-    
-    #<a href="https://ramonheras.com/tags/xilinx-hls/">Xilinx-HLS</a>&nbsp;
-    
-    #<a href="https://ramonheras.com/tags/hls-types/">HLS-Types</a>&nbsp;
-    
-    #<a href="https://ramonheras.com/tags/c&#43;&#43;/">C&#43;&#43;</a>&nbsp;
-    
-    #<a href="https://ramonheras.com/tags/ap_types/">ap_types</a>&nbsp;
-    
-  </span>
+    <span class="post-tags">
+      
+      #<a href="https://ramonheras.com/tags/xilinx-hls/">Xilinx-HLS</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/hls-types/">HLS-Types</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/c&#43;&#43;/">C&#43;&#43;</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/ap_types/">ap_types</a>&nbsp;
+      
+    </span>
+  
   
 
-  
 
+  
+    <div class="table-of-contents">
+      <h2>
+         📖Table of Contents
+      </h2>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#arbitrary-bit-width-integer">Arbitrary Bit Width Integer</a></li>
+    <li><a href="#fixed-bit-width-type">Fixed Bit Width Type</a></li>
+  </ul>
+
+  <ul>
+    <li><a href="#accessing-a-specific-bit">Accessing a Specific Bit</a></li>
+    <li><a href="#accessing-ranges-of-bits">Accessing Ranges of Bits</a></li>
+    <li><a href="#using-ap_fixed-to-enhance-integers">Using ap_fixed to Enhance Integers</a></li>
+    <li><a href="#converting-to-cc-types">Converting to C/C++ Types</a></li>
+    <li><a href="#console-printing">Console Printing</a></li>
+  </ul>
+</nav>
+    </div>
   
 
   <div class="post-content"><div>
@@ -175,7 +184,7 @@
 <hr>
 <h2 id="arbitrary-bit-width-integer">Arbitrary Bit Width Integer<a href="#arbitrary-bit-width-integer" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
 <p>The Xilinx arbitrary library provides two arbitrary types: <code>ap_int</code> for signed integers, and <code>ap_uint</code> for unsigned integers. The major advantage of HLS types over standard data types is that it generates more efficient and accurate hardware, as Xilinx states. Another advantage of HLS types over other data types is the ability to create integers of any width. But, keep in mind that the wider (more bits) the data type is, the more complex it is to operate, store, and route.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;ap_int.h&#34;</span><span style="color:#75715e">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;ap_int.h&#34;</span><span style="color:#75715e">
 </span><span style="color:#75715e"></span>
 <span style="color:#66d9ef">constexpr</span> <span style="color:#66d9ef">int</span> G_MAX_IMAGE_WIDTH  <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>;
 <span style="color:#66d9ef">constexpr</span> <span style="color:#66d9ef">int</span> G_MAX_IMAGE_HEIGHT <span style="color:#f92672">=</span> <span style="color:#ae81ff">10</span>;
@@ -199,7 +208,7 @@
     <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">0</span>;
 }
 </code></pre></div><p>Another great feature offered by the Xilinx library is the way in which <code>ap_int</code> and <code>ap_uint</code> treats return types for operations. When operating standard types, the return type is the same as the operands, leading to overflows (either positive or negative). For example, the addition of two chars of value 200 also returns a <code>char</code>, but such a type cannot store the result since the upper limit for a <code>char</code> is 255. On the other hand, HLS data types avoid losing information. The result of an operation will be of a type capable of storing any possible result, no matter the values of the operands. For instance, the addition of two <code>ap_int&lt;8&gt;</code> is an <code>ap_int&lt;9&gt;</code>  that cannot overflow, no matter the values of the operads. In the same manner, the multiplication results in an <code>ap_int&lt;16&gt;</code>. Mixing signed and unsigned types will return a signed type, e.g., <code>ap_int&lt;8&gt;</code> plus <code>ap_uint&lt;8&gt;</code> is an <code>ap_int&lt;10&gt;</code>, and so on.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iostream&gt;</span><span style="color:#75715e">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iostream&gt;</span><span style="color:#75715e">
 </span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;ap_int.h&#34;</span><span style="color:#75715e">
 </span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;hws_utils.h&#34;</span><span style="color:#75715e">
 </span><span style="color:#75715e"></span>
@@ -271,7 +280,7 @@ struct TypeInfo&lt;ap_uint&lt;W&gt;&gt;{
 
 <strong>Table 1</strong> Fixed-Point Identifier Summary <a href="https://www.xilinx.com/support/documentation/sw_manuals/xilinx2020_2/ug1399-vitis-hls.pdf#page=495">[UG1399-Xil2020]</a></p>
 <p>In Table 1, the second column (<code>ap_fixed</code> Types) lists the option aliases for C/C++, while the first column (System C Types) is for System C. Let&rsquo;s see some examples.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_fixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">10</span>, AP_RND_CONV, AP_SAT<span style="color:#f92672">&gt;</span> integer;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_fixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">10</span>, AP_RND_CONV, AP_SAT<span style="color:#f92672">&gt;</span> integer;
 ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">5</span>, AP_RND, AP_WRAP<span style="color:#f92672">&gt;</span> ufixed;
 
 ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">5</span>, AP_RND, AP_SAT<span style="color:#f92672">&gt;</span>    fx10;
@@ -279,7 +288,7 @@ ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">5</s
 ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">8</span>, <span style="color:#ae81ff">4</span>, AP_RND, AP_WRAP, <span style="color:#ae81ff">3</span><span style="color:#f92672">&gt;</span> fx8;
 </code></pre></div><p>Another great feature is that the resulting <code>ap_fixed</code> of mixing types in a mathematical expression can losslessly contain any possible result, as it happens with <code>ap_int</code>. This occurs in the same way as with <code>ap_int</code>. First, mixing signed and unsigned types will result in a signed type. Second, the resulting type total and integer width parameters will be large enough to store any result.</p>
 <p>However, there is a warning regarding the rounding and overflow parameters, which are set to the default values independently of the operands. This occurs even when mixed types only differ in bit widths (see the second example below).</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">cout <span style="color:#f92672">&lt;&lt;</span> TypeInfo<span style="color:#f92672">&lt;</span> <span style="color:#66d9ef">decltype</span>(fx10) <span style="color:#f92672">&gt;::</span>Name() <span style="color:#f92672">&lt;&lt;</span> endl;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">cout <span style="color:#f92672">&lt;&lt;</span> TypeInfo<span style="color:#f92672">&lt;</span> <span style="color:#66d9ef">decltype</span>(fx10) <span style="color:#f92672">&gt;::</span>Name() <span style="color:#f92672">&lt;&lt;</span> endl;
     <span style="color:#75715e">// ap_ufixed&lt;10, 5, SC_RND, SC_SAT&gt;
 </span><span style="color:#75715e"></span>cout <span style="color:#f92672">&lt;&lt;</span> TypeInfo<span style="color:#f92672">&lt;</span> <span style="color:#66d9ef">decltype</span>(fx10 <span style="color:#f92672">+</span> fx10) <span style="color:#f92672">&gt;::</span>Name() <span style="color:#f92672">&lt;&lt;</span> endl; 
     <span style="color:#75715e">// ap_ufixed&lt;11, 5, SC_TRN, SC_WRAP&gt;
@@ -290,7 +299,7 @@ ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">8</s
 <hr>
 <h2 id="accessing-a-specific-bit">Accessing a Specific Bit<a href="#accessing-a-specific-bit" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
 <p>Accessing a specific bit is quite simple using the operator [], which returns a reference to the specified bit. Accessing a specific bit is quite simple using the operator [], which returns a reference to the specified bit. Since the operator returns a reference, we can either read or write to the specified bit.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_int<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">8</span><span style="color:#f92672">&gt;</span> pp <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_int<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">8</span><span style="color:#f92672">&gt;</span> pp <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>;
 
 <span style="color:#75715e">// On the left side
 </span><span style="color:#75715e"></span>pp[<span style="color:#ae81ff">4</span>] <span style="color:#f92672">=</span> <span style="color:#ae81ff">1</span>; <span style="color:#75715e">//MSB
@@ -300,7 +309,7 @@ ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">8</s
 </span><span style="color:#75715e"></span><span style="color:#66d9ef">if</span>(pp[<span style="color:#ae81ff">0</span>]) cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;hello&#34;</span> <span style="color:#f92672">&lt;&lt;</span> endl;
 </code></pre></div><h2 id="accessing-ranges-of-bits">Accessing Ranges of Bits<a href="#accessing-ranges-of-bits" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
 <p>Ranges of bits can be accessed using the method <code>range(Hi, Low)</code>, or in a more straightforward manner, the operator <code>(Hi, Low)</code>, which takes the subvector [Hi:Low] with boundaries included. For example, <code>num.range(9, 5)</code> or <code>num(9, 5)</code> is a vector with references to bits 3, 2, and 1 from MSB to LSB.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">5</span>, AP_RND, AP_WRAP<span style="color:#f92672">&gt;</span> integerPart    <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">5</span>, AP_RND, AP_WRAP<span style="color:#f92672">&gt;</span> integerPart    <span style="color:#f92672">=</span> <span style="color:#ae81ff">2</span>;
 ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">5</span>, <span style="color:#ae81ff">0</span>, AP_RND, AP_WRAP<span style="color:#f92672">&gt;</span> fractionalPart <span style="color:#f92672">=</span> <span style="color:#ae81ff">.25</span>;
 ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">10</span>, <span style="color:#ae81ff">5</span>, AP_RND, AP_WRAP<span style="color:#f92672">&gt;</span> num;
 
@@ -312,11 +321,11 @@ ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">10</
 </span><span style="color:#75715e"></span><span style="color:#66d9ef">if</span>(num.range(<span style="color:#ae81ff">9</span>, <span style="color:#ae81ff">5</span>) <span style="color:#f92672">==</span> <span style="color:#ae81ff">2</span>) cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;Value = &#34;</span> <span style="color:#f92672">&lt;&lt;</span> num <span style="color:#f92672">&lt;&lt;</span> endl;
 </code></pre></div><h2 id="using-ap_fixed-to-enhance-integers">Using ap_fixed to Enhance Integers<a href="#using-ap_fixed-to-enhance-integers" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
 <p>A helpful trick is using an <code>ap_fixed</code> with equal data and integer widths instead of an <code>ap_int</code> to create an integer. The <code>ap_fixed</code> enables controlling the rounding and quantization modes; We don&rsquo;t have such control with ap_int.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_int<span style="color:#f92672">&lt;</span>W<span style="color:#f92672">&gt;</span> iW;
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_int<span style="color:#f92672">&lt;</span>W<span style="color:#f92672">&gt;</span> iW;
 ap_fixed<span style="color:#f92672">&lt;</span>W, W, AP_RND_CONV, AP_SAT<span style="color:#f92672">&gt;</span> iW2; <span style="color:#75715e">// Now we can change modes
 </span></code></pre></div><h2 id="converting-to-cc-types">Converting to C/C++ Types<a href="#converting-to-cc-types" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
 <p>HLS types support implicit conversions for most types, but you can also explicitly convert these data types using the methods <code>to_&lt;type&gt;()</code>; for example, <code>to_char</code>, <code>to_int</code>, <code>to_uint</code>, <code>to_int64</code>, <code>to_uint64</code>, to <code>float</code>, and <code>to_half</code>. When converting data types, note that truncation is used instead of the selected rounding mode.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_int<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">9</span><span style="color:#f92672">&gt;</span> c1(<span style="color:#e6db74">&#34;0b100000001&#34;</span>);
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">ap_int<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">9</span><span style="color:#f92672">&gt;</span> c1(<span style="color:#e6db74">&#34;0b100000001&#34;</span>);
 ap_ufixed<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">15</span>, <span style="color:#ae81ff">10</span>, AP_RND, AP_WRAP<span style="color:#f92672">&gt;</span> c2 <span style="color:#f92672">=</span> <span style="color:#ae81ff">7.75</span>;
 
 <span style="color:#66d9ef">char</span> cc1 <span style="color:#f92672">=</span> c1.to_char()<span style="color:#f92672">+</span><span style="color:#e6db74">&#39;0&#39;</span>;
@@ -327,7 +336,7 @@ cout <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#3
     <span style="color:#75715e">// cc2 = 7
 </span></code></pre></div><h2 id="console-printing">Console Printing<a href="#console-printing" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
 <p>Hardware development involves dealing with bit vectors, and representing this data in binary or hexadecimal formats is clearer than using the decimal format. Fortunately, the presented HLS types (<code>ap_int</code> and <code>ap_fixed</code>) can be printed as standard types. In addition, the iomanip library helps with formating the printed output, e.g. limiting the number of digits or choosing the adecuate base, among other features. Some of these capabilities are demonstrated in the example below.</p>
-<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iomanip&gt;</span><span style="color:#75715e">
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iomanip&gt;</span><span style="color:#75715e">
 </span><span style="color:#75715e"></span>
 ap_int<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">16</span><span style="color:#f92672">&gt;</span> aa <span style="color:#f92672">=</span> <span style="color:#ae81ff">255</span>;
 
@@ -343,7 +352,7 @@ cout <span style="color:#f92672">&lt;&lt;</span> aa <span style="color:#f92672">
       </div></div>
 
   
-  
+    
 <div class="pagination">
     <div class="pagination__title">
         <span class="pagination__title-h">Read other posts</span>
@@ -372,8 +381,10 @@ cout <span style="color:#f92672">&lt;&lt;</span> aa <span style="color:#f92672">
   
 
   
+    
 
-</div>
+  
+</article>
 
   </div>
 
@@ -382,17 +393,19 @@ cout <span style="color:#f92672">&lt;&lt;</span> aa <span style="color:#f92672">
   <div class="footer__inner">
     
       <div class="copyright">
-        <span>© 2021 Powered by <a href="http://gohugo.io">Hugo</a></span>
+        <span>© 2022 Powered by <a href="http://gohugo.io">Hugo</a></span>
     
         <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
       </div>
   </div>
 </footer>
 
-<script src="https://ramonheras.com/assets/main.js"></script>
-<script src="https://ramonheras.com/assets/prism.js"></script>
 
 
+
+
+
+<script type="text/javascript" src="/bundle.min.js"></script>
 
 
 

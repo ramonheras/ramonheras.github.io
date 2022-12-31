@@ -14,18 +14,22 @@
 
 
 
-<link rel="stylesheet" href="https://ramonheras.com/assets/style.css">
-
-  <link rel="stylesheet" href="https://ramonheras.com/assets/blue.css">
 
 
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://ramonheras.com/styles.css">
 
 
 
 
-<link rel="apple-touch-icon" href="https://ramonheras.com/img/apple-touch-icon-192x192.png">
 
-  <link rel="shortcut icon" href="https://ramonheras.com/img/favicon/blue.png">
+
+
+  <link rel="shortcut icon" href="https://ramonheras.com/images/favicon/favicon.ico">
 
 
 
@@ -41,18 +45,17 @@
 <meta property="og:site_name" content="Ramon Heras" />
 
   
-    <meta property="og:image" content="https://ramonheras.com/img/favicon/blue.png">
+    <meta property="og:image" content="https://ramonheras.com/images/favicon/favicon.ico">
   
 
-<meta property="og:image:width" content="2048">
-<meta property="og:image:height" content="1024">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
 
 
 
 
 
   <link href="/tags/c&#43;&#43;/index.xml" rel="alternate" type="application/rss+xml" title="Ramon Heras" />
-
 
 
 
@@ -79,12 +82,26 @@
 
     </div>
     
-      <div class="menu-trigger">menu</div>
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
     
   </div>
   
-    <nav class="menu">
-  <ul class="menu__inner menu__inner--desktop">
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
     
       
         
@@ -92,17 +109,6 @@
         
       
       
-    
-
-    
-  </ul>
-
-  <ul class="menu__inner menu__inner--mobile">
-    
-      
-        <li><a href="/about">About</a></li>
-      
-    
     
   </ul>
 </nav>
@@ -116,16 +122,18 @@
   
   <div class="posts">
     
-      <div class="post on-list">
+      <article class="post on-list">
         <h1 class="post-title">
           <a href="https://ramonheras.com/posts/axim-2/">Enabling Burst Transactions on an AXIM Interface in HLS</a>
         </h1>
         <div class="post-meta">
-          <span class="post-date">
-            2021-06-01
-          </span>
           
-            <span class="post-author">:: Ramon Heras</span>
+            <time class="post-date">
+              2021-06-01 ::
+            </time>
+          
+          
+            <span class="post-author">Ramon Heras</span>
           
         </div>
 
@@ -145,33 +153,33 @@
 
         
 
+
         <div class="post-content">
           
-          
-          Burst transactions are essential to take full advantage of the AXIM interface. After performing many tests and reading the documentation several times, I must say that there is not a well-defined behavior of Vitis HLS. In this post, I summarize my thoughts and experimentation results on optimizing burst transactions. You can find an introductory blog to this topic here.
+            Burst transactions are essential to take full advantage of the AXIM interface. After performing many tests and reading the documentation several times, I must say that there is not a well-defined behavior of Vitis HLS. In this post, I summarize my thoughts and experimentation results on optimizing burst transactions. You can find an introductory blog to this topic here.
 Unfortunately, the only way to ensure bursting is by diving into the wave viewer to check for it yourself.
-          
           
         </div>
 
         
-        <div>
-          <a class="read-more button"
-            href="/posts/axim-2/">Read more →</a>
-        </div>
+          <div>
+            <a class="read-more button" href="/posts/axim-2/">Read more →</a>
+          </div>
         
-      </div>
+      </article>
     
-      <div class="post on-list">
+      <article class="post on-list">
         <h1 class="post-title">
           <a href="https://ramonheras.com/posts/axim-1/">The AXI Master interface in HLS (The Basics)</a>
         </h1>
         <div class="post-meta">
-          <span class="post-date">
-            2021-05-01
-          </span>
           
-            <span class="post-author">:: Ramon Heras</span>
+            <time class="post-date">
+              2021-05-01 ::
+            </time>
+          
+          
+            <span class="post-author">Ramon Heras</span>
           
         </div>
 
@@ -191,32 +199,32 @@ Unfortunately, the only way to ensure bursting is by diving into the wave viewer
 
         
 
+
         <div class="post-content">
           
-          
-          The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM. On the other side, an AXIM is complex and requires a lot of FPGA real estate.
-          
+            The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM. On the other side, an AXIM is complex and requires a lot of FPGA real estate.
           
         </div>
 
         
-        <div>
-          <a class="read-more button"
-            href="/posts/axim-1/">Read more →</a>
-        </div>
+          <div>
+            <a class="read-more button" href="/posts/axim-1/">Read more →</a>
+          </div>
         
-      </div>
+      </article>
     
-      <div class="post on-list">
+      <article class="post on-list">
         <h1 class="post-title">
           <a href="https://ramonheras.com/posts/hls-types/">Why use HLS data types</a>
         </h1>
         <div class="post-meta">
-          <span class="post-date">
-            2021-04-01
-          </span>
           
-            <span class="post-author">:: Ramon Heras</span>
+            <time class="post-date">
+              2021-04-01 ::
+            </time>
+          
+          
+            <span class="post-author">Ramon Heras</span>
           
         </div>
 
@@ -236,32 +244,32 @@ Unfortunately, the only way to ensure bursting is by diving into the wave viewer
 
         
 
+
         <div class="post-content">
           
-          
-          The C/C++ language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post.
-          
+            The C/C++ language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post.
           
         </div>
 
         
-        <div>
-          <a class="read-more button"
-            href="/posts/hls-types/">Read more →</a>
-        </div>
+          <div>
+            <a class="read-more button" href="/posts/hls-types/">Read more →</a>
+          </div>
         
-      </div>
+      </article>
     
-      <div class="post on-list">
+      <article class="post on-list">
         <h1 class="post-title">
           <a href="https://ramonheras.com/posts/devops-2/">Automate HLS IP Core Deployment</a>
         </h1>
         <div class="post-meta">
-          <span class="post-date">
-            2021-03-01
-          </span>
           
-            <span class="post-author">:: Ramon Heras</span>
+            <time class="post-date">
+              2021-03-01 ::
+            </time>
+          
+          
+            <span class="post-author">Ramon Heras</span>
           
         </div>
 
@@ -283,32 +291,32 @@ Unfortunately, the only way to ensure bursting is by diving into the wave viewer
 
         
 
+
         <div class="post-content">
           
-          
-          In the last post, we introduced our new CI system and its remarkable features, such as automated testing and code coverage report generation. However, that was just the beginning step in our journey to automate most processes to save time and focus on what matters, providing better-quality code to our customers. In this second stage, we have automated the deployment process. In our case, this boils down to pushing repository changes to our customers&rsquo; git server.
-          
+            In the last post, we introduced our new CI system and its remarkable features, such as automated testing and code coverage report generation. However, that was just the beginning step in our journey to automate most processes to save time and focus on what matters, providing better-quality code to our customers. In this second stage, we have automated the deployment process. In our case, this boils down to pushing repository changes to our customers' git server.
           
         </div>
 
         
-        <div>
-          <a class="read-more button"
-            href="/posts/devops-2/">Read more →</a>
-        </div>
+          <div>
+            <a class="read-more button" href="/posts/devops-2/">Read more →</a>
+          </div>
         
-      </div>
+      </article>
     
-      <div class="post on-list">
+      <article class="post on-list">
         <h1 class="post-title">
           <a href="https://ramonheras.com/posts/devops-1/">Automate test execution HLS</a>
         </h1>
         <div class="post-meta">
-          <span class="post-date">
-            2021-02-01
-          </span>
           
-            <span class="post-author">:: Ramon Heras</span>
+            <time class="post-date">
+              2021-02-01 ::
+            </time>
+          
+          
+            <span class="post-author">Ramon Heras</span>
           
         </div>
 
@@ -330,23 +338,22 @@ Unfortunately, the only way to ensure bursting is by diving into the wave viewer
 
         
 
+
         <div class="post-content">
           
-          
-          Nowadays, continuous integration (CI) is a must, and including CI in our workflow has been a game-changer. We have automated many processes to save an enormous amount of time that can be spent on improving quality and delivering a better product to our customers.
+            Nowadays, continuous integration (CI) is a must, and including CI in our workflow has been a game-changer. We have automated many processes to save an enormous amount of time that can be spent on improving quality and delivering a better product to our customers.
 To fully integrate dev-ops into our processes, we have automated test execution and code coverage report generation. Tests in HLS differ significantly from typical software development. In software development, a typical CI workflow compiles and executes tests in several different environments with distinct operating systems and configurations.
-          
           
         </div>
 
         
-        <div>
-          <a class="read-more button"
-            href="/posts/devops-1/">Read more →</a>
-        </div>
+          <div>
+            <a class="read-more button" href="/posts/devops-1/">Read more →</a>
+          </div>
         
-      </div>
+      </article>
     
+
     <div class="pagination">
   <div class="pagination__buttons">
     
@@ -363,17 +370,19 @@ To fully integrate dev-ops into our processes, we have automated test execution 
   <div class="footer__inner">
     
       <div class="copyright">
-        <span>© 2021 Powered by <a href="http://gohugo.io">Hugo</a></span>
+        <span>© 2022 Powered by <a href="http://gohugo.io">Hugo</a></span>
     
         <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
       </div>
   </div>
 </footer>
 
-<script src="https://ramonheras.com/assets/main.js"></script>
-<script src="https://ramonheras.com/assets/prism.js"></script>
 
 
+
+
+
+<script type="text/javascript" src="/bundle.min.js"></script>
 
 
 
