@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>Project showcase - CNN layer library in HLS :: Ramon Heras</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Project showcase - CNN layer library in HLS The main goal of this project was to create an HLS library for implementing CNN&amp;rsquo;s convolutional layers. Our client used this library to study FPGA performance against other alternatives.
+  Pixel per clock per clock: The generated IP core is able to process one pixel per clock 99% of the time." />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="https://ramonheras.com/posts/ps-cnn-lib-hls/" />
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://ramonheras.com/styles.css">
+
+
+
+
+
+
+
+  <link rel="shortcut icon" href="https://ramonheras.com/images/favicon/favicon.ico">
+
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Project showcase - CNN layer library in HLS">
+<meta property="og:description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Project showcase - CNN layer library in HLS The main goal of this project was to create an HLS library for implementing CNN&amp;rsquo;s convolutional layers. Our client used this library to study FPGA performance against other alternatives.
+  Pixel per clock per clock: The generated IP core is able to process one pixel per clock 99% of the time." />
+<meta property="og:url" content="https://ramonheras.com/posts/ps-cnn-lib-hls/" />
+<meta property="og:site_name" content="Ramon Heras" />
+
+  
+    <meta property="og:image" content="https://ramonheras.com/images/favicon/favicon.ico">
+  
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+  <meta property="article:section" content="Product Showcase" />
+
+  <meta property="article:section" content="HLS Works" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="blue">
+
+
+<div class="container center headings--one-size">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/">
+  <div class="logo">
+    Ramon Heras
+  </div>
+</a>
+
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+    
+  </div>
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="https://ramonheras.com/posts/ps-cnn-lib-hls/">Project showcase - CNN layer library in HLS</a>
+  </h1>
+  <div class="post-meta">
+    
+    
+      <span class="post-author">Ramon Heras</span>
+    
+    
+      <span class="post-reading-time">:: 3 min read (436 words)</span>
+    
+  </div>
+
+  
+    <span class="post-tags">
+      
+      #<a href="https://ramonheras.com/tags/ai/">AI</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/cnn/">CNN</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/convolutional-neuronal-networks/">convolutional-neuronal-networks</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/dnndk/">DNNDK</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/vitis/">Vitis</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/c&#43;&#43;/">C&#43;&#43;</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/high-level-synthesis/">High-Level-Synthesis</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/hls-works/">HLS Works</a>&nbsp;
+      
+    </span>
+  
+  
+
+
+  
+
+  <div class="post-content"><div>
+        <blockquote>
+<p>📝 <em>This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.</em></p>
+</blockquote>
+<h1 id="project-showcase---cnn-layer-library-in-hls">Project showcase - CNN layer library in HLS<a href="#project-showcase---cnn-layer-library-in-hls" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h1>
+<p>The main goal of this project was to create an HLS library for implementing CNN&rsquo;s convolutional layers. Our client used this library to study FPGA performance against other alternatives.</p>
+<ol>
+<li>
+<p><em>Pixel per clock per clock</em>: The generated IP core is able to process one pixel per clock 99% of the time. That&rsquo;s way better than the Xilinx HLS OpenCV library.</p>
+</li>
+<li>
+<p><em>360FPS</em>: The tested IP core reached approximately 130MHz. In conjunction with a throughput of one pixel per clock, the IP can process more than 360 HD images per second.</p>
+</li>
+<li>
+<p><em>Generic C++</em>: The library is designed to be generic, so it&rsquo;s possible to create several layers, changing the number of kernels and their content and size.</p>
+</li>
+</ol>
+<h2 id="the-library">The library<a href="#the-library" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+<p>The library is written in C++. It is similar to Xilinx OpenCV in terms of code organization and naming (functions, objects, and files), but it is based on a different processing schema that reduces intermediate buffer sizes and unactive hardware generation. This library outperformed the Xilinx equivalent.</p>
+<p>Our library gathers typical operations used in convolutional layers. All operations support mixing types. For example, it works when the image&rsquo;s pixels are integers, and the filter pixels are fixed-point.</p>
+<p>Some other features include…</p>
+<ul>
+<li>Kernel convolution.</li>
+<li>Several activation functions like parametric ReLU and custom leaky ReLU.</li>
+<li>Essential operations like crop, scale, insert padding.</li>
+</ul>
+<p>This project proposed a scalable architecture unlike <a href="https://www.xilinx.com/support/documentation/user_guides/ug1327-dnndk-user-guide.pdf">DNNDK</a> (Deep Neural Network Development Kit), which is a fixed-size neural network accelerator. The resource usage and computing power of this project grows alongside the neural network; in contrast, the DNNDK is based on several fixed-size accelerators that do not increase in resources and performance.</p>
+<p>Implementing CNN&rsquo;s convolutional layers by using the library &ldquo;hls_video&rdquo; (now known as <a href="https://github.com/Xilinx/Vitis_Libraries/tree/master/vision">Vitis Vision Library</a>) is tricky since the library only supports up to 3 channels, which is not enough. The number of channels increases when going deeper into the CNN. A solution could be process data as monochrome images in parallel. This solution would increase the resources used with the number of channels. But on CNNs, the data-to-process doesn&rsquo;t grow very fast since several techniques are used to avoid it (e.g., by adding pooling layers, etc.). In summary, although resource usage grows fast, the amount of data to be processed does not increase that fast, so most hardware remains inactive. Other comparable solutions rely on huge buffers that choke memory interfaces or use too much internal RAM between Block, Ultra, and distributed.</p>
+
+      </div></div>
+
+  
+    
+<div class="pagination">
+    <div class="pagination__title">
+        <span class="pagination__title-h">Read other posts</span>
+        <hr />
+    </div>
+    <div class="pagination__buttons">
+        
+        <span class="button previous">
+            <a href="https://ramonheras.com/posts/lp-infer-reg-hls/">
+                <span class="button__icon">←</span>
+                <span class="button__text">Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS)</span>
+            </a>
+        </span>
+        
+        
+    </div>
+</div>
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        <span>© 2023 Powered by <a href="http://gohugo.io">Hugo</a></span>
+    
+        <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
+      </div>
+  </div>
+</footer>
+
+
+
+
+
+
+<script type="text/javascript" src="/bundle.min.js"></script>
+
+
+
+
+
+  
+</div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI on Ramon Heras</title>
+    <link>https://ramonheras.com/tags/ai/</link>
+    <description>Recent content in AI on Ramon Heras</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language><atom:link href="https://ramonheras.com/tags/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Project showcase - CNN layer library in HLS</title>
+      <link>https://ramonheras.com/posts/ps-cnn-lib-hls/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/posts/ps-cnn-lib-hls/</guid>
+      <description>📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Project showcase - CNN layer library in HLS The main goal of this project was to create an HLS library for implementing CNN&amp;rsquo;s convolutional layers. Our client used this library to study FPGA performance against other alternatives.
+  Pixel per clock per clock: The generated IP core is able to process one pixel per clock 99% of the time.</description>
+      <content>&lt;blockquote&gt;
+&lt;p&gt;📝 &lt;em&gt;This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;project-showcase---cnn-layer-library-in-hls&#34;&gt;Project showcase - CNN layer library in HLS&lt;/h1&gt;
+&lt;p&gt;The main goal of this project was to create an HLS library for implementing CNN&amp;rsquo;s convolutional layers. Our client used this library to study FPGA performance against other alternatives.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;em&gt;Pixel per clock per clock&lt;/em&gt;: The generated IP core is able to process one pixel per clock 99% of the time. That&amp;rsquo;s way better than the Xilinx HLS OpenCV library.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;em&gt;360FPS&lt;/em&gt;: The tested IP core reached approximately 130MHz. In conjunction with a throughput of one pixel per clock, the IP can process more than 360 HD images per second.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;em&gt;Generic C++&lt;/em&gt;: The library is designed to be generic, so it&amp;rsquo;s possible to create several layers, changing the number of kernels and their content and size.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;the-library&#34;&gt;The library&lt;/h2&gt;
+&lt;p&gt;The library is written in C++. It is similar to Xilinx OpenCV in terms of code organization and naming (functions, objects, and files), but it is based on a different processing schema that reduces intermediate buffer sizes and unactive hardware generation. This library outperformed the Xilinx equivalent.&lt;/p&gt;
+&lt;p&gt;Our library gathers typical operations used in convolutional layers. All operations support mixing types. For example, it works when the image&amp;rsquo;s pixels are integers, and the filter pixels are fixed-point.&lt;/p&gt;
+&lt;p&gt;Some other features include…&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Kernel convolution.&lt;/li&gt;
+&lt;li&gt;Several activation functions like parametric ReLU and custom leaky ReLU.&lt;/li&gt;
+&lt;li&gt;Essential operations like crop, scale, insert padding.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This project proposed a scalable architecture unlike &lt;a href=&#34;https://www.xilinx.com/support/documentation/user_guides/ug1327-dnndk-user-guide.pdf&#34;&gt;DNNDK&lt;/a&gt; (Deep Neural Network Development Kit), which is a fixed-size neural network accelerator. The resource usage and computing power of this project grows alongside the neural network; in contrast, the DNNDK is based on several fixed-size accelerators that do not increase in resources and performance.&lt;/p&gt;
+&lt;p&gt;Implementing CNN&amp;rsquo;s convolutional layers by using the library &amp;ldquo;hls_video&amp;rdquo; (now known as &lt;a href=&#34;https://github.com/Xilinx/Vitis_Libraries/tree/master/vision&#34;&gt;Vitis Vision Library&lt;/a&gt;) is tricky since the library only supports up to 3 channels, which is not enough. The number of channels increases when going deeper into the CNN. A solution could be process data as monochrome images in parallel. This solution would increase the resources used with the number of channels. But on CNNs, the data-to-process doesn&amp;rsquo;t grow very fast since several techniques are used to avoid it (e.g., by adding pooling layers, etc.). In summary, although resource usage grows fast, the amount of data to be processed does not increase that fast, so most hardware remains inactive. Other comparable solutions rely on huge buffers that choke memory interfaces or use too much internal RAM between Block, Ultra, and distributed.&lt;/p&gt;
+</content>
+    </item>
+    
+  </channel>
+</rss>

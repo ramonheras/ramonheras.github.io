@@ -6,7 +6,8 @@
   
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM. On the other side, an AXIM is complex and requires a lot of FPGA real estate." />
+<meta name="description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ The AXI Master interface in HLS (The Basics) The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM." />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
 <link rel="canonical" href="https://ramonheras.com/posts/axim-1/" />
@@ -40,7 +41,8 @@
 <meta property="og:locale" content="en" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="The AXI Master interface in HLS (The Basics)">
-<meta property="og:description" content="The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM. On the other side, an AXIM is complex and requires a lot of FPGA real estate." />
+<meta property="og:description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ The AXI Master interface in HLS (The Basics) The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM." />
 <meta property="og:url" content="https://ramonheras.com/posts/axim-1/" />
 <meta property="og:site_name" content="Ramon Heras" />
 
@@ -52,6 +54,8 @@
 <meta property="og:image:height" content="627">
 
   <meta property="article:section" content="Xilinx High-Level Synthesis" />
+
+  <meta property="article:section" content="HLS Works" />
 
 
   <meta property="article:published_time" content="2021-05-01 00:00:00 &#43;0000 UTC" />
@@ -136,7 +140,7 @@
       <span class="post-author">Ramon Heras</span>
     
     
-      <span class="post-reading-time">:: 4 min read (847 words)</span>
+      <span class="post-reading-time">:: 5 min read (882 words)</span>
     
   </div>
 
@@ -151,6 +155,8 @@
       
       #<a href="https://ramonheras.com/tags/basics/">Basics</a>&nbsp;
       
+      #<a href="https://ramonheras.com/tags/hls-works/">HLS Works</a>&nbsp;
+      
     </span>
   
   
@@ -159,7 +165,7 @@
   
     <div class="table-of-contents">
       <h2>
-         📖Table of Contents
+        📖 Table of Contents
       </h2>
       <nav id="TableOfContents">
   <ul>
@@ -173,7 +179,11 @@
   
 
   <div class="post-content"><div>
-        <p>The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM. On the other side, an AXIM is complex and requires a lot of FPGA real estate. The operating frequency is also significantly reduced in comparison to different interfaces, such as the AXI stream.</p>
+        <blockquote>
+<p>📝 <em>This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.</em></p>
+</blockquote>
+<h1 id="the-axi-master-interface-in-hls-the-basics">The AXI Master interface in HLS (The Basics)<a href="#the-axi-master-interface-in-hls-the-basics" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h1>
+<p>The AXI4 master is a powerfull interface that supports many features, but probably the most remarkable feature is support for burst transactions (Covered in detail in this post). An AXI Master (AXIM) interface is commonly used to access the DDR memory, though it can also be used to access other cores, such as BRAM or URAM. On the other side, an AXIM is complex and requires a lot of FPGA real estate. The operating frequency is also significantly reduced in comparison to different interfaces, such as the AXI stream.</p>
 <p>This post addresses the basics of designing an AXIM-powered IP core. It is written with the assumption that the reader has some knowledge regarding this interface. If you do not, I recommend watching <a href="https://www.youtube.com/watch?v=1zw1HBsjDH8&amp;list=PLaSdxhHqai2_7WZIhCszu5PLSbZURmibN">these videos</a> or reviewing the <a href="https://developer.arm.com/documentation/ihi0022/e/AMBA-AXI3-and-AXI4-Protocol-Specification">AMBA AXI specification documentation</a>. Throughout this post, I will be referring to the HLS documentation quite often, in particular to <a href="https://www.xilinx.com/support/documentation/sw_manuals/xilinx2020_2/ug1399-vitis-hls.pdf">UG1399-v2020.2</a>. As I explain later on, some concepts in the documentation are not clear enough, in my opinion.</p>
 <p>Let&rsquo;s start with some code. The code below is the simplest example using AXIM that I can think of. It takes an input array and adds the value of val to each element. Both val and the starting address from which the AXI master interface will read the array are set through an AXI-Lite slave interface.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#66d9ef">void</span> <span style="color:#a6e22e">SimpleCore</span>( <span style="color:#66d9ef">int</span> inputArray[ARRAY_SIZE], <span style="color:#66d9ef">int</span> outputArray[ARRAY_SIZE], ap_int<span style="color:#f92672">&lt;</span><span style="color:#ae81ff">8</span><span style="color:#f92672">&gt;</span> val){
@@ -246,7 +256,7 @@ $$</p>
   <div class="footer__inner">
     
       <div class="copyright">
-        <span>© 2022 Powered by <a href="http://gohugo.io">Hugo</a></span>
+        <span>© 2023 Powered by <a href="http://gohugo.io">Hugo</a></span>
     
         <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
       </div>

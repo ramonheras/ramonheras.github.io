@@ -38,6 +38,16 @@
     </item>
     
     <item>
+      <title>HLS Works</title>
+      <link>https://ramonheras.com/tags/hls-works/</link>
+      <pubDate>Tue, 01 Jun 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/tags/hls-works/</guid>
+      <description></description>
+      <content></content>
+    </item>
+    
+    <item>
       <title>Xilinx-HLS</title>
       <link>https://ramonheras.com/tags/xilinx-hls/</link>
       <pubDate>Tue, 01 Jun 2021 00:00:00 +0000</pubDate>
@@ -108,11 +118,71 @@
     </item>
     
     <item>
+      <title>High-Level-Synthesis</title>
+      <link>https://ramonheras.com/tags/high-level-synthesis/</link>
+      <pubDate>Mon, 01 Feb 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/tags/high-level-synthesis/</guid>
+      <description></description>
+      <content></content>
+    </item>
+    
+    <item>
       <title>Verification</title>
       <link>https://ramonheras.com/tags/verification/</link>
       <pubDate>Mon, 01 Feb 2021 00:00:00 +0000</pubDate>
       
       <guid>https://ramonheras.com/tags/verification/</guid>
+      <description></description>
+      <content></content>
+    </item>
+    
+    <item>
+      <title>Vitis</title>
+      <link>https://ramonheras.com/tags/vitis/</link>
+      <pubDate>Mon, 01 Feb 2021 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/tags/vitis/</guid>
+      <description></description>
+      <content></content>
+    </item>
+    
+    <item>
+      <title>AI</title>
+      <link>https://ramonheras.com/tags/ai/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/tags/ai/</guid>
+      <description></description>
+      <content></content>
+    </item>
+    
+    <item>
+      <title>CNN</title>
+      <link>https://ramonheras.com/tags/cnn/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/tags/cnn/</guid>
+      <description></description>
+      <content></content>
+    </item>
+    
+    <item>
+      <title>convolutional-neuronal-networks</title>
+      <link>https://ramonheras.com/tags/convolutional-neuronal-networks/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/tags/convolutional-neuronal-networks/</guid>
+      <description></description>
+      <content></content>
+    </item>
+    
+    <item>
+      <title>DNNDK</title>
+      <link>https://ramonheras.com/tags/dnndk/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/tags/dnndk/</guid>
       <description></description>
       <content></content>
     </item>

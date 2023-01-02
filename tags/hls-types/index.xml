@@ -13,8 +13,13 @@
       <pubDate>Thu, 01 Apr 2021 00:00:00 +0000</pubDate>
       
       <guid>https://ramonheras.com/posts/hls-types/</guid>
-      <description>The C/C++ language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post.</description>
-      <content>&lt;p&gt;The C/C++ language has many data types that most people are familiar with, from the basic ones, &lt;code&gt;char&lt;/code&gt;, &lt;code&gt;int&lt;/code&gt;, &lt;code&gt;unsigned&lt;/code&gt;, and &lt;code&gt;float&lt;/code&gt;, to the bit accurate std types, including &lt;code&gt;int8_t&lt;/code&gt;, &lt;code&gt;int32_t&lt;/code&gt;, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post.&lt;/p&gt;
+      <description>📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Why use HLS data types The C/C++ language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones?</description>
+      <content>&lt;blockquote&gt;
+&lt;p&gt;📝 &lt;em&gt;This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;why-use-hls-data-types&#34;&gt;Why use HLS data types&lt;/h1&gt;
+&lt;p&gt;The C/C++ language has many data types that most people are familiar with, from the basic ones, &lt;code&gt;char&lt;/code&gt;, &lt;code&gt;int&lt;/code&gt;, &lt;code&gt;unsigned&lt;/code&gt;, and &lt;code&gt;float&lt;/code&gt;, to the bit accurate std types, including &lt;code&gt;int8_t&lt;/code&gt;, &lt;code&gt;int32_t&lt;/code&gt;, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post.&lt;/p&gt;
 &lt;h1 id=&#34;types&#34;&gt;Types&lt;/h1&gt;
 &lt;hr&gt;
 &lt;h2 id=&#34;arbitrary-bit-width-integer&#34;&gt;Arbitrary Bit Width Integer&lt;/h2&gt;
@@ -100,7 +105,7 @@ struct TypeInfo&amp;lt;ap_uint&amp;lt;W&amp;gt;&amp;gt;{
 &lt;p&gt;The &lt;code&gt;ap_fixed&lt;/code&gt; comes in the shape of a template type, in which the first two template arguments are the total bit width (W), and the integer width (I).  The former is the number of bits occupied by the type, and the latter is the number of bits used to represent the integer part (See figure 1). The following two arguments are also mandatory and serve to specify the overflow (O) and rounding (Q) modes (see Table 1). Xilinx states that &lt;code&gt;AP_SAT&lt;/code&gt; requires extra hardware that can increase LUT utilization up to 20%. When resource utilization is not a concern, my personal preferences are &lt;code&gt;AP_SAT&lt;/code&gt; (saturation) and &lt;code&gt;SC_RND_CONV&lt;/code&gt; (convergent rounding). Otherwise, the default (&lt;code&gt;AP_WRAP&lt;/code&gt; and &lt;code&gt;SC_TRUNC&lt;/code&gt;) modes will work just fine. The last argument is optional and only makes sense when used alongside the &lt;code&gt;AP_WRAP&lt;/code&gt; mode. I do not find this argument particularly useful, so I leave it set to the default value (0) or a value equal to the integer width (I). If you are unfamiliar with these overflow and rounding methods, there are examples of each method in UG1399 pages 516 to 519.&lt;/p&gt;
 &lt;p&gt;
   &lt;figure class=&#34;center&#34; &gt;
-    &lt;img src=&#34;https://ramonheras.com/images/HLS-Types/integer.jpg&#34;  alt=&#34;Fixed-Point Data Type Bits&#34;   /&gt;
+    &lt;img src=&#34;https://ramonheras.com/images/hls-types/integer.jpg&#34;  alt=&#34;Fixed-Point Data Type Bits&#34;   /&gt;
     
   &lt;/figure&gt;
 
@@ -108,7 +113,7 @@ struct TypeInfo&amp;lt;ap_uint&amp;lt;W&amp;gt;&amp;gt;{
 &lt;strong&gt;Figure 1&lt;/strong&gt; Fixed-Point Data Type Bits&lt;/p&gt;
 &lt;p&gt;
   &lt;figure class=&#34;center&#34; &gt;
-    &lt;img src=&#34;https://ramonheras.com/images/HLS-Types/table1.jpg&#34;  alt=&#34;Fixed-Point Identifier Summary&#34;   /&gt;
+    &lt;img src=&#34;https://ramonheras.com/images/hls-types/table1.jpg&#34;  alt=&#34;Fixed-Point Identifier Summary&#34;   /&gt;
     
   &lt;/figure&gt;
 

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>Learning pills - Array as HLS top function parameter :: Ramon Heras</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Learning pills - Array as HLS top function parameter Type: Blog post Length: 524 words
+This post&amp;rsquo;s idea is to explain how to set an array as the top function parameter in a simple way. You may think it is as simple as writing foo(Type args[SIZE]), and you’d be right!" />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="https://ramonheras.com/posts/lp-array-top-param/" />
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://ramonheras.com/styles.css">
+
+
+
+
+
+
+
+  <link rel="shortcut icon" href="https://ramonheras.com/images/favicon/favicon.ico">
+
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Learning pills - Array as HLS top function parameter">
+<meta property="og:description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Learning pills - Array as HLS top function parameter Type: Blog post Length: 524 words
+This post&amp;rsquo;s idea is to explain how to set an array as the top function parameter in a simple way. You may think it is as simple as writing foo(Type args[SIZE]), and you’d be right!" />
+<meta property="og:url" content="https://ramonheras.com/posts/lp-array-top-param/" />
+<meta property="og:site_name" content="Ramon Heras" />
+
+  
+    <meta property="og:image" content="https://ramonheras.com/images/favicon/favicon.ico">
+  
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+  <meta property="article:section" content="Xilinx High-Level Synthesis" />
+
+  <meta property="article:section" content="HLS Works" />
+
+
+  <meta property="article:published_time" content="2021-02-01 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="blue">
+
+
+<div class="container center headings--one-size">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/">
+  <div class="logo">
+    Ramon Heras
+  </div>
+</a>
+
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+    
+  </div>
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="https://ramonheras.com/posts/lp-array-top-param/">Learning pills - Array as HLS top function parameter</a>
+  </h1>
+  <div class="post-meta">
+    
+      <time class="post-date">
+        2021-02-01 ::
+        
+      </time>
+    
+    
+      <span class="post-author">Ramon Heras</span>
+    
+    
+      <span class="post-reading-time">:: 4 min read (671 words)</span>
+    
+  </div>
+
+  
+    <span class="post-tags">
+      
+      #<a href="https://ramonheras.com/tags/xilinx-hls/">Xilinx-HLS</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/vitis/">Vitis</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/c&#43;&#43;/">C&#43;&#43;</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/high-level-synthesis/">High-Level-Synthesis</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/hls-works/">HLS Works</a>&nbsp;
+      
+    </span>
+  
+  
+
+
+  
+
+  <div class="post-content"><div>
+        <blockquote>
+<p>📝 <em>This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.</em></p>
+</blockquote>
+<h1 id="learning-pills---array-as-hls-top-function-parameter">Learning pills - Array as HLS top function parameter<a href="#learning-pills---array-as-hls-top-function-parameter" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h1>
+<p>Type: Blog post 
+Length: 524 words</p>
+<p>This post&rsquo;s idea is to explain how to set an array as the top function parameter in a simple way.  You may think it is as simple as writing <code>foo(Type args[SIZE])</code>, and you’d be right! Not so fast; what would be the point of this post then? In HLS, we are designing hardware, and the top function wraps that hardware. Therefore, the top function parameters are interfaces. So the point is that an array can result in different interfaces depending on what we tell to the HLS tool.</p>
+<p>HLS will consider the array &ldquo;args&rdquo; as a memory interface (<code>ap_memory</code>) by default; this interface includes the following signals: <code>data</code> (one on each direction <code>out</code>/<code>in</code>, for reading and writing), <code>enable</code>, <code>address</code>, and <code>write enable</code>. HLS may optimize and remove one of the data signals and the write enable. For example, if we only read the array, HLS won&rsquo;t generate the <code>data in</code> (data write) because this port wouldn&rsquo;t be used.</p>
+<p>A memory interface is a typical interface for an array, but sometimes the array represents a single piece of data that we want to process at once. How can we specify it to the HLS tool?. The answer is not as straightforward as it may appear; the first idea people usually came up with is changing how we access the array instead of changing the interface. For example, inserting the unroll pragma. But it won&rsquo;t operate the entire array at once, and even worse, the pragma will mess up the interfaces. For the code below, HLS generated two memory interfaces per parameter—really?</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#66d9ef">const</span> <span style="color:#66d9ef">uint32_t</span> CTE <span style="color:#f92672">=</span> <span style="color:#ae81ff">12</span>; 
+
+<span style="color:#66d9ef">void</span> <span style="color:#a6e22e">core</span>(<span style="color:#66d9ef">int32_t</span> in[N], <span style="color:#66d9ef">int32_t</span> out[N]){ 
+  <span style="color:#66d9ef">for</span>(<span style="color:#66d9ef">int</span> i<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>; i<span style="color:#f92672">&lt;</span>N; i<span style="color:#f92672">++</span>){ 
+    <span style="color:#960050;background-color:#1e0010">#</span>pragma HLS unroll 
+    out[i] <span style="color:#f92672">=</span> in[i] <span style="color:#f92672">*</span> CTE; 
+  } 
+} 
+</code></pre></div><p>Another idea is using the interface pragma on the array, which lets us tell the compiler that the array is actually a data stream (axis). Therefore the tool will generate an AXI-Stream interface. We can also specify other AXI interfaces such as AXI-Lite or AXI4. But for this example, AXI4 is overkill and AXI-Lite won&rsquo;t be adequate either. AXI-Lite consumes more resources and is meant to access core registers from a processor. By using this pragma, we are specifying that &ldquo;in&rdquo; and &ldquo;out&rdquo; are registers. Using AXI-Lite is a pretty slow access pattern. In this case, AXI-Stream is the best, but the core still can&rsquo;t perform all the operations at once.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#pragma HLS INTERFACE axis       port=in   </span><span style="color:#75715e">// AXI Stream 
+</span><span style="color:#75715e"></span><span style="color:#75715e">#pragma HLS INTERFACE m_axi      port=in   </span><span style="color:#75715e">// AXI4 memory maped 
+</span><span style="color:#75715e"></span><span style="color:#75715e">#pragma HLS INTERFACE s_axilite  port=in bundle=control  </span><span style="color:#75715e">// AXI Lite  
+</span></code></pre></div><p>What about specifying other modes on the interface pragma? }</p>
+<p><code>ap_none</code>, <code>ap_vld</code>, <code>ap_ack</code>, <code>ap_hs</code>: None of them work and the resulting interface is ap_memory</p>
+<p><code>ap_fifo</code>: This will generate a standard FIFO interface with data, full, and empty signals. Each time we access an array element, we perform a read operation on that interface.</p>
+<p><code>bram</code>: This one will result in a standard BRAM interface, which is similar to ap_memory but includes CLK and reset signals.</p>
+<p>In both axis and <code>ap_fifo</code> interfaces, the access pattern must be sequential. In contrast, ap_memory and bram allow random access patterns.</p>
+<p>Finally, what&rsquo;s the way to execute all the operations simultaneously, then? It is actually pretty simple:, just pack the array into a structure and use the interface pragma on that parameter, as follows.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;ap_utils.h&gt; </span><span style="color:#75715e">
+</span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;cstdint&gt; </span><span style="color:#75715e">
+</span><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;core.hpp&#34; </span><span style="color:#75715e">
+</span><span style="color:#75715e"></span> 
+<span style="color:#66d9ef">const</span> <span style="color:#66d9ef">uint32_t</span> CTE <span style="color:#f92672">=</span> <span style="color:#ae81ff">12</span>; 
+
+<span style="color:#66d9ef">template</span><span style="color:#f92672">&lt;</span><span style="color:#66d9ef">typename</span> T, <span style="color:#66d9ef">unsigned</span> SIZ<span style="color:#f92672">&gt;</span> 
+<span style="color:#66d9ef">struct</span> <span style="color:#a6e22e">Arg_t</span> { 
+    T arr[SIZ]; 
+}; 
+
+ 
+<span style="color:#66d9ef">using</span> MyArg_t <span style="color:#f92672">=</span> <span style="color:#66d9ef">struct</span> <span style="color:#a6e22e">Arg_t</span><span style="color:#f92672">&lt;</span><span style="color:#66d9ef">int32_t</span>, N<span style="color:#f92672">&gt;</span>; 
+
+
+<span style="color:#66d9ef">void</span> <span style="color:#a6e22e">core</span>(MyArg_t in, MyArg_t out){ 
+  <span style="color:#66d9ef">for</span>(<span style="color:#66d9ef">int</span> i<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>; i<span style="color:#f92672">&lt;</span>N; i<span style="color:#f92672">++</span>){ 
+    <span style="color:#960050;background-color:#1e0010">#</span>pragma HLS unroll 
+    out.arr[i] <span style="color:#f92672">=</span> in.arr[i] <span style="color:#f92672">*</span> CTE; 
+  } 
+} 
+</code></pre></div><p>In the pictures below, you can see the different interface summaries to compare the presented interfaces.</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-array-top-param/1_AxiLite.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<em>Figure 1</em> AXI Lite</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-array-top-param/2_Axi4Mm.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<em>Figure 2</em> AXI4 MM</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-array-top-param/3_AxiStream.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<em>Figure 3</em> AXI Stream</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-array-top-param/4_Bram.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<em>Figure 4</em> BRAM</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-array-top-param/5_Fifo.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<em>Figure 5</em> FIFO</p>
+
+      </div></div>
+
+  
+    
+<div class="pagination">
+    <div class="pagination__title">
+        <span class="pagination__title-h">Read other posts</span>
+        <hr />
+    </div>
+    <div class="pagination__buttons">
+        
+        <span class="button previous">
+            <a href="https://ramonheras.com/posts/dev-ops-1/">
+                <span class="button__icon">←</span>
+                <span class="button__text">Automate test execution HLS</span>
+            </a>
+        </span>
+        
+        
+        <span class="button next">
+            <a href="https://ramonheras.com/posts/lp-infer-reg-hls/">
+                <span class="button__text">Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS)</span>
+                <span class="button__icon">→</span>
+            </a>
+        </span>
+        
+    </div>
+</div>
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        <span>© 2023 Powered by <a href="http://gohugo.io">Hugo</a></span>
+    
+        <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
+      </div>
+  </div>
+</footer>
+
+
+
+
+
+
+<script type="text/javascript" src="/bundle.min.js"></script>
+
+
+
+
+
+  
+</div>
+
+</body>
+</html>

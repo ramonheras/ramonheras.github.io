@@ -23,6 +23,12 @@
     <loc>https://ramonheras.com/posts/axim-2/</loc>
     <lastmod>2021-06-01T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>https://ramonheras.com/tags/hls-works/</loc>
+    <lastmod>2021-06-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ramonheras.com/categories/hls-works/</loc>
+    <lastmod>2021-06-01T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://ramonheras.com/posts/</loc>
     <lastmod>2021-06-01T00:00:00+00:00</lastmod>
   </url><url>
@@ -50,7 +56,7 @@
     <loc>https://ramonheras.com/posts/hls-types/</loc>
     <lastmod>2021-04-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://ramonheras.com/posts/devops-2/</loc>
+    <loc>https://ramonheras.com/posts/dev-ops-2/</loc>
     <lastmod>2021-03-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://ramonheras.com/tags/deployment/</loc>
@@ -62,10 +68,34 @@
     <loc>https://ramonheras.com/tags/github-workflows/</loc>
     <lastmod>2021-03-01T00:00:00+00:00</lastmod>
   </url><url>
-    <loc>https://ramonheras.com/posts/devops-1/</loc>
+    <loc>https://ramonheras.com/posts/dev-ops-1/</loc>
+    <lastmod>2021-02-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ramonheras.com/tags/high-level-synthesis/</loc>
+    <lastmod>2021-02-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ramonheras.com/posts/lp-array-top-param/</loc>
+    <lastmod>2021-02-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ramonheras.com/posts/lp-infer-reg-hls/</loc>
     <lastmod>2021-02-01T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://ramonheras.com/tags/verification/</loc>
     <lastmod>2021-02-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ramonheras.com/tags/vitis/</loc>
+    <lastmod>2021-02-01T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://ramonheras.com/tags/ai/</loc>
+  </url><url>
+    <loc>https://ramonheras.com/tags/cnn/</loc>
+  </url><url>
+    <loc>https://ramonheras.com/tags/convolutional-neuronal-networks/</loc>
+  </url><url>
+    <loc>https://ramonheras.com/tags/dnndk/</loc>
+  </url><url>
+    <loc>https://ramonheras.com/categories/product-showcase/</loc>
+  </url><url>
+    <loc>https://ramonheras.com/posts/ps-cnn-lib-hls/</loc>
   </url>
 </urlset>

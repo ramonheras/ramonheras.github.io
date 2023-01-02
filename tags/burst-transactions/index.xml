@@ -13,9 +13,13 @@
       <pubDate>Tue, 01 Jun 2021 00:00:00 +0000</pubDate>
       
       <guid>https://ramonheras.com/posts/axim-2/</guid>
-      <description>Burst transactions are essential to take full advantage of the AXIM interface. After performing many tests and reading the documentation several times, I must say that there is not a well-defined behavior of Vitis HLS. In this post, I summarize my thoughts and experimentation results on optimizing burst transactions. You can find an introductory blog to this topic here.
-Unfortunately, the only way to ensure bursting is by diving into the wave viewer to check for it yourself.</description>
-      <content>&lt;p&gt;Burst transactions are essential to take full advantage of the AXIM interface. After performing many tests and reading the documentation several times, I must say that there is not a well-defined behavior of Vitis HLS. In this post, I summarize my thoughts and experimentation results on optimizing burst transactions. You can find an introductory blog to this topic here.&lt;/p&gt;
+      <description>📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Enabling Burst Transactions on an AXIM Interface in HLS Burst transactions are essential to take full advantage of the AXIM interface. After performing many tests and reading the documentation several times, I must say that there is not a well-defined behavior of Vitis HLS.</description>
+      <content>&lt;blockquote&gt;
+&lt;p&gt;📝 &lt;em&gt;This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;enabling-burst-transactions-on-an-axim-interface-in-hls&#34;&gt;Enabling Burst Transactions on an AXIM Interface in HLS&lt;/h1&gt;
+&lt;p&gt;Burst transactions are essential to take full advantage of the AXIM interface. After performing many tests and reading the documentation several times, I must say that there is not a well-defined behavior of Vitis HLS. In this post, I summarize my thoughts and experimentation results on optimizing burst transactions. You can find an introductory blog to this topic here.&lt;/p&gt;
 &lt;p&gt;Unfortunately, the only way to ensure bursting is by diving into the wave viewer to check for it yourself. In Vitis 2020.2, there is a section specifically to report burst-related issues, the *AXI_M Burst Information&amp;quot; section located in the &amp;ldquo;Synthesis Summary.&amp;rdquo; In older versions, you can still find this information by skimming through the synthesis warnings or checking the synthesis log on the console. Unfortunately, this report is not accurate enough and tends to throw many false messages. Still, I follow the tool&amp;rsquo;s guidance, hoping that someday it&amp;rsquo;ll be more accurate or at least consistent with the documentation.&lt;/p&gt;
 &lt;h2 id=&#34;access-pattern&#34;&gt;Access Pattern&lt;/h2&gt;
 &lt;p&gt;The access pattern is the most critical aspect to make the burst optimization succeed. The access pattern must be sequential and incremental. The simplest way to ensure such an access pattern is by using an array as a top function parameter that is accessed from a single loop (to avoid overlapping).&lt;/p&gt;

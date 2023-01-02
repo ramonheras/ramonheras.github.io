@@ -6,7 +6,8 @@
   
   <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The C/C&#43;&#43; language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post." />
+<meta name="description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Why use HLS data types The C/C&#43;&#43; language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones?" />
 <meta name="keywords" content="" />
 <meta name="robots" content="noodp" />
 <link rel="canonical" href="https://ramonheras.com/posts/hls-types/" />
@@ -40,7 +41,8 @@
 <meta property="og:locale" content="en" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Why use HLS data types">
-<meta property="og:description" content="The C/C&#43;&#43; language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post." />
+<meta property="og:description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Why use HLS data types The C/C&#43;&#43; language has many data types that most people are familiar with, from the basic ones, char, int, unsigned, and float, to the bit accurate std types, including int8_t, int32_t, and more. If there are so many data types to choose from, why would we even bother with new ones?" />
 <meta property="og:url" content="https://ramonheras.com/posts/hls-types/" />
 <meta property="og:site_name" content="Ramon Heras" />
 
@@ -52,6 +54,8 @@
 <meta property="og:image:height" content="627">
 
   <meta property="article:section" content="Xilinx High-Level Synthesis" />
+
+  <meta property="article:section" content="HLS Works" />
 
 
   <meta property="article:published_time" content="2021-04-01 00:00:00 &#43;0000 UTC" />
@@ -136,7 +140,7 @@
       <span class="post-author">Ramon Heras</span>
     
     
-      <span class="post-reading-time">:: 8 min read (1563 words)</span>
+      <span class="post-reading-time">:: 8 min read (1595 words)</span>
     
   </div>
 
@@ -151,6 +155,8 @@
       
       #<a href="https://ramonheras.com/tags/ap_types/">ap_types</a>&nbsp;
       
+      #<a href="https://ramonheras.com/tags/hls-works/">HLS Works</a>&nbsp;
+      
     </span>
   
   
@@ -159,7 +165,7 @@
   
     <div class="table-of-contents">
       <h2>
-         📖Table of Contents
+        📖 Table of Contents
       </h2>
       <nav id="TableOfContents">
   <ul>
@@ -179,7 +185,11 @@
   
 
   <div class="post-content"><div>
-        <p>The C/C++ language has many data types that most people are familiar with, from the basic ones, <code>char</code>, <code>int</code>, <code>unsigned</code>, and <code>float</code>, to the bit accurate std types, including <code>int8_t</code>, <code>int32_t</code>, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post.</p>
+        <blockquote>
+<p>📝 <em>This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.</em></p>
+</blockquote>
+<h1 id="why-use-hls-data-types">Why use HLS data types<a href="#why-use-hls-data-types" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h1>
+<p>The C/C++ language has many data types that most people are familiar with, from the basic ones, <code>char</code>, <code>int</code>, <code>unsigned</code>, and <code>float</code>, to the bit accurate std types, including <code>int8_t</code>, <code>int32_t</code>, and more. If there are so many data types to choose from, why would we even bother with new ones? What are the advantages of HLS types? How can these data types be used effectively? These questions will be answered in this post.</p>
 <h1 id="types">Types<a href="#types" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h1>
 <hr>
 <h2 id="arbitrary-bit-width-integer">Arbitrary Bit Width Integer<a href="#arbitrary-bit-width-integer" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
@@ -265,7 +275,7 @@ struct TypeInfo&lt;ap_uint&lt;W&gt;&gt;{
 <p>The <code>ap_fixed</code> comes in the shape of a template type, in which the first two template arguments are the total bit width (W), and the integer width (I).  The former is the number of bits occupied by the type, and the latter is the number of bits used to represent the integer part (See figure 1). The following two arguments are also mandatory and serve to specify the overflow (O) and rounding (Q) modes (see Table 1). Xilinx states that <code>AP_SAT</code> requires extra hardware that can increase LUT utilization up to 20%. When resource utilization is not a concern, my personal preferences are <code>AP_SAT</code> (saturation) and <code>SC_RND_CONV</code> (convergent rounding). Otherwise, the default (<code>AP_WRAP</code> and <code>SC_TRUNC</code>) modes will work just fine. The last argument is optional and only makes sense when used alongside the <code>AP_WRAP</code> mode. I do not find this argument particularly useful, so I leave it set to the default value (0) or a value equal to the integer width (I). If you are unfamiliar with these overflow and rounding methods, there are examples of each method in UG1399 pages 516 to 519.</p>
 <p>
   <figure class="center" >
-    <img src="/images/HLS-Types/integer.jpg"  alt="Fixed-Point Data Type Bits"   />
+    <img src="/images/hls-types/integer.jpg"  alt="Fixed-Point Data Type Bits"   />
     
   </figure>
 
@@ -273,7 +283,7 @@ struct TypeInfo&lt;ap_uint&lt;W&gt;&gt;{
 <strong>Figure 1</strong> Fixed-Point Data Type Bits</p>
 <p>
   <figure class="center" >
-    <img src="/images/HLS-Types/table1.jpg"  alt="Fixed-Point Identifier Summary"   />
+    <img src="/images/hls-types/table1.jpg"  alt="Fixed-Point Identifier Summary"   />
     
   </figure>
 
@@ -369,7 +379,7 @@ cout <span style="color:#f92672">&lt;&lt;</span> aa <span style="color:#f92672">
         
         
         <span class="button next">
-            <a href="https://ramonheras.com/posts/devops-2/">
+            <a href="https://ramonheras.com/posts/dev-ops-2/">
                 <span class="button__text">Automate HLS IP Core Deployment</span>
                 <span class="button__icon">→</span>
             </a>
@@ -393,7 +403,7 @@ cout <span style="color:#f92672">&lt;&lt;</span> aa <span style="color:#f92672">
   <div class="footer__inner">
     
       <div class="copyright">
-        <span>© 2022 Powered by <a href="http://gohugo.io">Hugo</a></span>
+        <span>© 2023 Powered by <a href="http://gohugo.io">Hugo</a></span>
     
         <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
       </div>

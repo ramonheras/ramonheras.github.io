@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS) :: Ramon Heras</title>
+  
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS) A year ago, I was designing a relatively simple core and the synthesis report was surprising. The latency was equal to zero; I was not happy with that, so I thought about forcing a register." />
+<meta name="keywords" content="" />
+<meta name="robots" content="noodp" />
+<link rel="canonical" href="https://ramonheras.com/posts/lp-infer-reg-hls/" />
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://ramonheras.com/styles.css">
+
+
+
+
+
+
+
+  <link rel="shortcut icon" href="https://ramonheras.com/images/favicon/favicon.ico">
+
+
+
+<meta name="twitter:card" content="summary" />
+
+
+
+<meta property="og:locale" content="en" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS)">
+<meta property="og:description" content="📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS) A year ago, I was designing a relatively simple core and the synthesis report was surprising. The latency was equal to zero; I was not happy with that, so I thought about forcing a register." />
+<meta property="og:url" content="https://ramonheras.com/posts/lp-infer-reg-hls/" />
+<meta property="og:site_name" content="Ramon Heras" />
+
+  
+    <meta property="og:image" content="https://ramonheras.com/images/favicon/favicon.ico">
+  
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+
+  <meta property="article:section" content="Xilinx High-Level Synthesis" />
+
+  <meta property="article:section" content="HLS Works" />
+
+
+  <meta property="article:published_time" content="2021-02-01 00:00:00 &#43;0000 UTC" />
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body class="blue">
+
+
+<div class="container center headings--one-size">
+
+  <header class="header">
+  <div class="header__inner">
+    <div class="header__logo">
+      <a href="/">
+  <div class="logo">
+    Ramon Heras
+  </div>
+</a>
+
+    </div>
+    
+      <ul class="menu menu--mobile">
+  <li class="menu__trigger">Menu&nbsp;▾</li>
+  <li>
+    <ul class="menu__dropdown">
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    </ul>
+  </li>
+</ul>
+
+    
+    
+  </div>
+  
+    <nav class="navigation-menu">
+  <ul class="navigation-menu__inner menu--desktop">
+    
+      
+        
+          <li><a href="/about">About</a></li>
+        
+      
+      
+    
+  </ul>
+</nav>
+
+  
+</header>
+
+
+  <div class="content">
+    
+<article class="post">
+  <h1 class="post-title">
+    <a href="https://ramonheras.com/posts/lp-infer-reg-hls/">Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS)</a>
+  </h1>
+  <div class="post-meta">
+    
+      <time class="post-date">
+        2021-02-01 ::
+        
+      </time>
+    
+    
+      <span class="post-author">Ramon Heras</span>
+    
+    
+      <span class="post-reading-time">:: 2 min read (408 words)</span>
+    
+  </div>
+
+  
+    <span class="post-tags">
+      
+      #<a href="https://ramonheras.com/tags/xilinx-hls/">Xilinx-HLS</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/vitis/">Vitis</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/c&#43;&#43;/">C&#43;&#43;</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/high-level-synthesis/">High-Level-Synthesis</a>&nbsp;
+      
+      #<a href="https://ramonheras.com/tags/hls-works/">HLS Works</a>&nbsp;
+      
+    </span>
+  
+  
+
+
+  
+
+  <div class="post-content"><div>
+        <blockquote>
+<p>📝 <em>This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.</em></p>
+</blockquote>
+<h1 id="learning-pills---inferring-a-register-in-xilinx-high-level-synthesis-hls">Learning pills - Inferring a register in Xilinx High-Level Synthesis (HLS)<a href="#learning-pills---inferring-a-register-in-xilinx-high-level-synthesis-hls" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h1>
+<p>A year ago, I was designing a relatively simple core and the synthesis report was surprising. The latency was equal to zero; I was not happy with that, so I thought about forcing a register. The following code is the idea I came up with.</p>
+<p>But first: why do we have to bother with inferring registers in HLS? The point of HLS is to abstract the designer from low-level details such as the clock signal and register-related stuff. Instead, it is recommended to specify pipelines and their characteristics using the unroll, pipeline, and latency pragmas.</p>
+<p>Anyway, the trick is pretty simple. We just have to use the pragma “HLS Protocol”. This pragma is commonly used to force HLS to schedule operations in a certain way. This pragma allows us to specify in which order the operations are executed. It also allows us to insert “clock waits”, which is where the core waits for a clock cycle before executing the next operation. This last feature is what I used for our purpose.</p>
+<p>By inserting a “clock wait”, we are forcing the synthesis engine to use a register since it has to store the data somewhere until the next clock cycle. I packaged the register functionality into a template function &ldquo;Reg&rdquo;, which accepts any type. Notice that the template arguments are deduced automatically.</p>
+<p><code>File: core.cpp</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;ap_utils.h&gt; </span><span style="color:#75715e">
+</span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;cstdint&gt; </span><span style="color:#75715e">
+</span><span style="color:#75715e"></span>
+<span style="color:#66d9ef">template</span><span style="color:#f92672">&lt;</span><span style="color:#66d9ef">typename</span> T<span style="color:#f92672">&gt;</span> 
+T Reg(T in){ 
+    <span style="color:#960050;background-color:#1e0010">#</span>pragma HLS protocol 
+    T reg; 
+
+    reg <span style="color:#f92672">=</span> in; 
+    ap_wait(); 
+    <span style="color:#66d9ef">return</span> reg; 
+} 
+ 
+
+<span style="color:#66d9ef">void</span> <span style="color:#a6e22e">core</span>(<span style="color:#66d9ef">int32_t</span> in, <span style="color:#66d9ef">int32_t</span> <span style="color:#f92672">&amp;</span>out){ 
+    <span style="color:#960050;background-color:#1e0010">#</span>pragma HLS pipeline <span style="color:#75715e">// Important to not increase interval 
+</span><span style="color:#75715e"></span>    out <span style="color:#f92672">=</span> Reg(in); 
+} 
+</code></pre></div><p><code>File: core.hpp</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp">
+<span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;cstdint&gt; </span><span style="color:#75715e">
+</span><span style="color:#75715e"></span>
+
+<span style="color:#66d9ef">void</span> <span style="color:#a6e22e">core</span>(<span style="color:#66d9ef">int32_t</span> in, <span style="color:#66d9ef">int32_t</span> <span style="color:#f92672">&amp;</span>out); 
+
+</code></pre></div><p><code>File: test.cpp</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-cpp" data-lang="cpp"><span style="color:#75715e">#include</span> <span style="color:#75715e">&#34;core.hpp&#34; </span><span style="color:#75715e">
+</span><span style="color:#75715e">#include</span> <span style="color:#75715e">&lt;iostream&gt; </span><span style="color:#75715e">
+</span><span style="color:#75715e"></span>
+
+<span style="color:#75715e">#define N (10) 
+</span><span style="color:#75715e"></span><span style="color:#66d9ef">int</span> <span style="color:#a6e22e">main</span>(){ 
+    <span style="color:#66d9ef">for</span>(<span style="color:#66d9ef">int</span> i<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>; i<span style="color:#f92672">&lt;</span>N; i<span style="color:#f92672">++</span>){ 
+        <span style="color:#66d9ef">int</span> out; 
+        core(i, out); 
+        std<span style="color:#f92672">::</span>cout <span style="color:#f92672">&lt;&lt;</span> i <span style="color:#f92672">&lt;&lt;</span> <span style="color:#e6db74">&#34;, &#34;</span> <span style="color:#f92672">&lt;&lt;</span> out <span style="color:#f92672">&lt;&lt;</span> std<span style="color:#f92672">::</span>endl; 
+    } 
+}
+</code></pre></div><p>The software simulation does not produce any valuable information.</p>
+<pre tabindex="0"><code> 0, 0 
+ 1, 1 
+ 2, 2 
+ 3, 3 
+ 4, 4 
+ 5, 5 
+ 6, 6 
+ 7, 7 
+ 8, 8 
+ 9, 9 
+</code></pre><p>In contrast, the synthesis report and the cosim wave view show that the register is working fine!</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-infer-reg-hls/1_synthReport.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<strong>Figure 1</strong> Synthesys Report</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-infer-reg-hls/2_simReport.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<strong>Figure 2</strong> Simulation Report</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-infer-reg-hls/3_waveView.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<strong>Figure 3</strong> Simulation Wave View (Zoom)</p>
+<p>
+  <figure class="center" >
+    <img src="/images/lp-infer-reg-hls/4_waveViewFull.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+<strong>Figure 4</strong> Simulation Wave View (Full)</p>
+<h2 id="original-cover">Original Cover<a href="#original-cover" class="hanchor" ariaLabel="Anchor">&#8983;</a> </h2>
+
+  <figure class="center" >
+    <img src="/images/lp-infer-reg-hls/cover.jpg"  alt="Test pipeline"   />
+    
+  </figure>
+
+
+
+      </div></div>
+
+  
+    
+<div class="pagination">
+    <div class="pagination__title">
+        <span class="pagination__title-h">Read other posts</span>
+        <hr />
+    </div>
+    <div class="pagination__buttons">
+        
+        <span class="button previous">
+            <a href="https://ramonheras.com/posts/lp-array-top-param/">
+                <span class="button__icon">←</span>
+                <span class="button__text">Learning pills - Array as HLS top function parameter</span>
+            </a>
+        </span>
+        
+        
+        <span class="button next">
+            <a href="https://ramonheras.com/posts/ps-cnn-lib-hls/">
+                <span class="button__text">Project showcase - CNN layer library in HLS</span>
+                <span class="button__icon">→</span>
+            </a>
+        </span>
+        
+    </div>
+</div>
+
+  
+
+  
+    
+
+  
+</article>
+
+  </div>
+
+  
+    <footer class="footer">
+  <div class="footer__inner">
+    
+      <div class="copyright">
+        <span>© 2023 Powered by <a href="http://gohugo.io">Hugo</a></span>
+    
+        <span>:: Theme made by <a href="https://twitter.com/panr">panr</a></span>
+      </div>
+  </div>
+</footer>
+
+
+
+
+
+
+<script type="text/javascript" src="/bundle.min.js"></script>
+
+
+
+
+
+  
+</div>
+
+</body>
+</html>
