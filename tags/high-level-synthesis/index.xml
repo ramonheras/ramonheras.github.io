@@ -207,14 +207,6 @@ T Reg(T in){
 
 
 &lt;strong&gt;Figure 4&lt;/strong&gt; Simulation Wave View (Full)&lt;/p&gt;
-&lt;h2 id=&#34;original-cover&#34;&gt;Original Cover&lt;/h2&gt;
-
-  &lt;figure class=&#34;center&#34; &gt;
-    &lt;img src=&#34;https://ramonheras.com/images/lp-infer-reg-hls/cover.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
-    
-  &lt;/figure&gt;
-
-
 </content>
     </item>
     
@@ -254,6 +246,216 @@ T Reg(T in){
 &lt;/ul&gt;
 &lt;p&gt;This project proposed a scalable architecture unlike &lt;a href=&#34;https://www.xilinx.com/support/documentation/user_guides/ug1327-dnndk-user-guide.pdf&#34;&gt;DNNDK&lt;/a&gt; (Deep Neural Network Development Kit), which is a fixed-size neural network accelerator. The resource usage and computing power of this project grows alongside the neural network; in contrast, the DNNDK is based on several fixed-size accelerators that do not increase in resources and performance.&lt;/p&gt;
 &lt;p&gt;Implementing CNN&amp;rsquo;s convolutional layers by using the library &amp;ldquo;hls_video&amp;rdquo; (now known as &lt;a href=&#34;https://github.com/Xilinx/Vitis_Libraries/tree/master/vision&#34;&gt;Vitis Vision Library&lt;/a&gt;) is tricky since the library only supports up to 3 channels, which is not enough. The number of channels increases when going deeper into the CNN. A solution could be process data as monochrome images in parallel. This solution would increase the resources used with the number of channels. But on CNNs, the data-to-process doesn&amp;rsquo;t grow very fast since several techniques are used to avoid it (e.g., by adding pooling layers, etc.). In summary, although resource usage grows fast, the amount of data to be processed does not increase that fast, so most hardware remains inactive. Other comparable solutions rely on huge buffers that choke memory interfaces or use too much internal RAM between Block, Ultra, and distributed.&lt;/p&gt;
+</content>
+    </item>
+    
+    <item>
+      <title>Traditional workflow, from SDK to Vitis.</title>
+      <link>https://ramonheras.com/posts/traditional-workflow-in-vitis-hls/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://ramonheras.com/posts/traditional-workflow-in-vitis-hls/</guid>
+      <description>📝 This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.
+ Traditional workflow, from SDK to Vitis. Intro Vitis was presented almost a year ago, but I was reticent to write an update until a stable version was released and more documentation was available. But now I think we have waited enough.</description>
+      <content>&lt;blockquote&gt;
+&lt;p&gt;📝 &lt;em&gt;This post was initially released on the HLS Works Blog in 2020. The post was moved to this website after HLS Works closed in Sep 2021.&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&#34;traditional-workflow-from-sdk-to-vitis&#34;&gt;Traditional workflow, from SDK to Vitis.&lt;/h1&gt;
+&lt;h2 id=&#34;intro&#34;&gt;Intro&lt;/h2&gt;
+&lt;p&gt;Vitis was presented almost a year ago, but I was reticent to write an update until a stable version was released and more documentation was available. But now I think we have waited enough.&lt;/p&gt;
+&lt;p&gt;First of all, what is Vitis? Vitis is a replacement for the Xilinx SDK, SDSoC™ and SDAccel™”. Xilinx has unified their different Software Development Tools into one, Vitis. This merge has come with some important changes that may confuse users, especially those used to the SDK. In this blog, I will try to explain how some common SDK operations are performed in Vitis.&lt;/p&gt;
+&lt;h2 id=&#34;how-we-used-to-work-with-vivado-and-the-sdk&#34;&gt;How we used to work with Vivado and the SDK?&lt;/h2&gt;
+&lt;p&gt;Hardware is exported from Vivado through a hardware description file (.hdf), which is actually a .zip containing all the files needed by the SDK to understand the platform designed in Vivado. It may include the bitstream file (.bit) as well. When imported to the SDK, the HDF file is unzipped so it is possible to see the contents. Then, we can create a board support package (BSP) or an application project. The first applies when creating bare metal or FreeRTOS based apps. If we chose the second, SDK will ask for a domain: either Linux, FreeRTOS or standalone. If we chose either bare metal or FreeRTOS, it will allow us to use an existing BSP or create one within that window. On the other hand, if we create a Linux project, no BSP is required, but it’s necessary to specify the operating systems characteristics and the core(s) where it will run.&lt;/p&gt;
+&lt;p&gt;Finally, if we make a change on hardware, it&amp;rsquo;s necessary to re-export the new hardware from Vivado. Then, the SDK automatically updates the current hardware platform and rebuilds the workspace—if we’re lucky.&lt;/p&gt;
+&lt;h2 id=&#34;now-in-vitis&#34;&gt;Now, in Vitis&lt;/h2&gt;
+&lt;p&gt;In Vitis hardware is imported through an XSA file (that replaces HDF). The XSA file is necessary to manually create a platform. A platform holds different domains. Each domain can be Linux, FreeRTOS or bare metal. Both standalone and FreeRTOS domains will contain the appropriate BSP. A platform can hold several domains that use the same type or have the same processors. For example, a platform could hold two standalone domains that use the same processor.  A platform is based on a single XSA since it is the actual hardware definition. For that reason, Xilinx refers to platforms and hardware as the same thing in the documentation. That differs from the SDK, in which hardware was at the same level as BSP in the Explorer Pane, but it is the same concept in a different implementation.&lt;/p&gt;
+&lt;p&gt;Another change compared with the SDK is that application projects must reside within a system. A system holds different applications that run simultaneously. For example, In a Xilinx Ultrascale+ device with four A53 cores and two R5 cores, a system could be formed by several apps running simultaneously on the Linux domain (that takes all four A53 cores), and two bare metal apps running one on each R5 core independently. All the mentioned apps can be within a system.&lt;/p&gt;
+&lt;p&gt;In a system, the domains used cannot share processors. Each bare metal or FreeRTOS app uses just one specific processor. In contrast, there can be multiple apps running on the Linux domain independently of the number of apps within this domain and the Linux domain could occupy several or all application processors.&lt;/p&gt;
+&lt;p&gt;Let&amp;rsquo;s go in detail through the steps for exporting hardware and importing it into Vitis.&lt;/p&gt;
+&lt;h2 id=&#34;vivado&#34;&gt;Vivado&lt;/h2&gt;
+&lt;p&gt;(1) &lt;strong&gt;File &amp;gt; Export &amp;gt; Export hardware&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Open the File menu in the upper left and select Export &amp;gt; Export hardware.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vivado/1_exportClick.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(2) &lt;strong&gt;Select “Fixed”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Expandible is targeted for acceleration workflows, which are not covered in this blog.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vivado/2_exportFixed.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(3) &lt;strong&gt;Select “Include bitsetram” if need&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Use the same criteria as in prior Vivado releases.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vivado/3_exportBitstrem.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(4) &lt;strong&gt;Specify the target directory and the XSA file name&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;It can be the same directory as used in releases prior to v2020.2, but I do normally create a folder called “HW_specs” within the Vivado workspace for convenience.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vivado/4_exportNameAndDirectory.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(5) &lt;strong&gt;Click Finish.&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vivado/5_exportFinish.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(6) &lt;strong&gt;Wait for the exporting process to finish.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I have had some trouble exporting when using Windows, so check the targeted directory to make sure that the XSA has been exported correctly. If not, just restart Vivado and try it again.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vivado/6_exportProcess.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;h2 id=&#34;vitis&#34;&gt;Vitis&lt;/h2&gt;
+&lt;p&gt;(1) &lt;strong&gt;Tools &amp;gt; Launch Vitis IDE.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;To open Vitis directly from Vivado, click on “Tools”, then click on “Launch Vitis IDE”.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/1_openVitisFormVivado.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(2) &lt;strong&gt;Specify the workspace.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I normally use a folder called “SW” to separate hardware and software workflows.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/7_vitisWorkspace.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(3) &lt;strong&gt;Create a Platform project.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;From the Vitis welcome menu, click on &amp;ldquo;Create Platform Project”.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/8_vitisWelcome.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(4)&lt;strong&gt;Name the project&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;I normally give the platform the same name as the XSA file.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/9_platformName.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(5) &lt;strong&gt;Select “Create from hardware specification (XSA)”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The second option is used to duplicate a platform.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/10_fromXsa.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(6) &lt;strong&gt;Specify the XSA file location and the operating system.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;The operating system is specified to create a default domain, but it will be possible to add other domains later.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/11_config.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(7) &lt;strong&gt;Build the platform&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;It can be done in either way shown in the figure.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/12_build.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(8) &lt;strong&gt;File &amp;gt; New &amp;gt; Application project&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Create an app.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/13_createApp.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(9) &lt;strong&gt;Select an existing platform or create a new one&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/14_selectPlatform.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(10) &lt;strong&gt;Specify the system where the app will reside&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;By default, Vitis will ask for the details to create a new system, but it’s possible to use an existing one. This step differs from the SDK, which doesn’t use systems within projects.&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/15_nameAndSelectSystem.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(11) &lt;strong&gt;Finally, select an application template and click Finish.&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/vitis/17_finish.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;h2 id=&#34;change-hardware&#34;&gt;Change hardware&lt;/h2&gt;
+&lt;p&gt;When hardware changes, it’s necessary to re-export the XSA file from Vivado. Then, we can update the previous platform or create a new platform project and reference the app to the newly created one. I would recommend the first option when minor changes are made to the hardware to avoid messing up the workspace.&lt;/p&gt;
+&lt;h3 id=&#34;update-an-already-created-one&#34;&gt;Update an already created one&lt;/h3&gt;
+&lt;p&gt;To update an existing platform, the newly exported XSA file must overwrite the XSA the platform is referencing. For example, if we want to modify a platform referencing &amp;ldquo;example.xsa&amp;rdquo;, we must export the new XSA with the same name &amp;ldquo;example.xsa&amp;rdquo; and in the same directory so that the previous XSA is overwritten. Finally, re-build the platform.&lt;/p&gt;
+&lt;h3 id=&#34;create-a-new-one-and-reference-the-app-to-it&#34;&gt;Create a new one and reference the app to it&lt;/h3&gt;
+&lt;p&gt;Following the steps written at the beginning of &amp;ldquo;Now, in Vitis&amp;rdquo;, create a platform based on the new XSA. Then, perform the following steps to reference the application to the new platform.&lt;/p&gt;
+&lt;p&gt;(1) &lt;strong&gt;Select the project.prj, then click on the dotted square next to the platform.&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/changed/1_first.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(2) &lt;strong&gt;Select a platform containing a compatible domain.&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/changed/2_selectPlatform.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;(3) &lt;strong&gt;Finally, select a compatible domain.&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;figure class=&#34;center&#34; &gt;
+    &lt;img src=&#34;https://ramonheras.com/images/traditional-workflow-in-vitis-hls/changed/3_SelectACompatibleDomain.jpg&#34;  alt=&#34;Test pipeline&#34;   /&gt;
+    
+  &lt;/figure&gt;
+
+
+&lt;p&gt;Vitis automatically selects a compatible one. You can also select one manually.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Hopefully you found this post useful. If you have any questions, feel free to leave a comment.&lt;/em&gt;&lt;/p&gt;
 </content>
     </item>
     
